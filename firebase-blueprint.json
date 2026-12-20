@@ -1,0 +1,224 @@
+{
+  "entities": {
+    "Booking": {
+      "title": "Booking Enquiry",
+      "description": "Public booking enquiry awaiting stable confirmation.",
+      "type": "object",
+      "properties": {
+        "reference": { "type": "string", "minLength": 4, "maxLength": 40, "pattern": "^FTS-[A-Z0-9-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "minLength": 5, "maxLength": 160 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 40 },
+        "activity": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "preferredDate": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "preferredTime": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "participants": { "type": "integer" },
+        "experienceLevel": { "type": "string", "enum": ["first-time", "beginner", "intermediate", "experienced", "mixed-group"] },
+        "participantAges": { "type": "string", "maxLength": 120 },
+        "notes": { "type": "string", "maxLength": 1200 },
+        "status": { "type": "string", "enum": ["new", "pending", "confirmed", "completed", "cancelled"] },
+        "internalNotes": { "type": "string", "maxLength": 1200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reference", "fullName", "email", "phone", "activity", "preferredDate", "preferredTime", "participants", "experienceLevel", "status", "createdAt"]
+    },
+    "Inquiry": {
+      "title": "General Contact Enquiry",
+      "description": "General message submitted from the Contact page.",
+      "type": "object",
+      "properties": {
+        "reference": { "type": "string", "minLength": 4, "maxLength": 40, "pattern": "^MSG-[A-Z0-9-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "minLength": 5, "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["new", "replied", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reference", "fullName", "email", "subject", "message", "status", "createdAt"]
+    },
+    "Horse": {
+      "title": "Horse Profile",
+      "description": "Managed stable horse profile.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "breed": { "type": "string", "maxLength": 80 },
+        "coat": { "type": "string", "maxLength": 60 },
+        "personality": { "type": "string", "maxLength": 300 },
+        "suitability": { "type": "string", "enum": ["beginner", "intermediate", "experienced", "pony", "all-levels", "pending-confirmation"] },
+        "facts": { "type": "string", "maxLength": 600 },
+        "availability": { "type": "string", "enum": ["available", "limited", "rest", "pending-confirmation"] },
+        "imageUrl": { "type": "string", "maxLength": 600 },
+        "isPlaceholderImage": { "type": "boolean" },
+        "isVerifiedProfile": { "type": "boolean" },
+        "visible": { "type": "boolean" },
+        "sortOrder": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "suitability", "availability", "visible", "sortOrder"]
+    },
+    "Activity": {
+      "title": "Riding Experience",
+      "description": "Riding experience or activity program.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-z0-9-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "category": { "type": "string", "maxLength": 60 },
+        "summary": { "type": "string", "maxLength": 320 },
+        "description": { "type": "string", "maxLength": 1800 },
+        "audience": { "type": "string", "maxLength": 120 },
+        "durationNote": { "type": "string", "maxLength": 120 },
+        "requirements": { "type": "string", "maxLength": 600 },
+        "safetyNote": { "type": "string", "maxLength": 600 },
+        "availabilityStatus": { "type": "string", "enum": ["confirm-on-enquiry", "available", "seasonal", "paused"] },
+        "imageUrl": { "type": "string", "maxLength": 600 },
+        "imagePosition": { "type": "string", "maxLength": 60 },
+        "visible": { "type": "boolean" },
+        "sortOrder": { "type": "integer" }
+      },
+      "required": ["slug", "title", "summary", "audience", "availabilityStatus", "visible", "sortOrder"]
+    },
+    "Lesson": {
+      "title": "Riding Lesson",
+      "description": "Structured riding lesson offering.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "level": { "type": "string", "enum": ["beginner", "intermediate", "advanced", "private", "group", "youth"] },
+        "summary": { "type": "string", "maxLength": 320 },
+        "focus": { "type": "string", "maxLength": 600 },
+        "agePolicyNote": { "type": "string", "maxLength": 240 },
+        "priceNote": { "type": "string", "maxLength": 120 },
+        "visible": { "type": "boolean" },
+        "sortOrder": { "type": "integer" }
+      },
+      "required": ["title", "level", "summary", "visible", "sortOrder"]
+    },
+    "Event": {
+      "title": "Equestrian Event",
+      "description": "Confirmed or historical stable events.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "category": { "type": "string", "enum": ["competition", "gymkhana", "pony-camp", "special", "historical"] },
+        "dateLabel": { "type": "string", "maxLength": 100 },
+        "summary": { "type": "string", "maxLength": 800 },
+        "status": { "type": "string", "enum": ["upcoming-confirmed", "schedule-tbc", "past-archive"] },
+        "imageUrl": { "type": "string", "maxLength": 600 },
+        "visible": { "type": "boolean" },
+        "sortOrder": { "type": "integer" }
+      },
+      "required": ["title", "category", "dateLabel", "status", "visible", "sortOrder"]
+    },
+    "GalleryItem": {
+      "title": "Gallery Media Item",
+      "description": "Photograph record with asset verification status.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "category": { "type": "string", "enum": ["horses", "riding", "countryside", "events", "stables"] },
+        "caption": { "type": "string", "maxLength": 320 },
+        "alt": { "type": "string", "maxLength": 240 },
+        "imageUrl": { "type": "string", "maxLength": 600 },
+        "imagePosition": { "type": "string", "maxLength": 60 },
+        "sourceStatus": { "type": "string", "enum": ["verified-stable-photo", "illustrative-placeholder"] },
+        "visible": { "type": "boolean" },
+        "sortOrder": { "type": "integer" }
+      },
+      "required": ["title", "category", "imageUrl", "sourceStatus", "visible", "sortOrder"]
+    },
+    "Testimonial": {
+      "title": "Visitor Reflection",
+      "description": "Approved visitor testimonial only; never fabricated.",
+      "type": "object",
+      "properties": {
+        "author": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "role": { "type": "string", "maxLength": 100 },
+        "quote": { "type": "string", "minLength": 10, "maxLength": 600 },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["author", "quote", "published"]
+    },
+    "Article": {
+      "title": "Journal Article",
+      "description": "SEO editorial journal article for future verified guides.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 2, "maxLength": 100, "pattern": "^[a-z0-9-]+$" },
+        "title": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "category": { "type": "string", "maxLength": 80 },
+        "excerpt": { "type": "string", "maxLength": 360 },
+        "body": { "type": "string", "maxLength": 8000 },
+        "published": { "type": "boolean" },
+        "dateLabel": { "type": "string", "maxLength": 60 }
+      },
+      "required": ["slug", "title", "category", "excerpt", "published"]
+    },
+    "Setting": {
+      "title": "Site Setting Document",
+      "description": "Publicly readable stable configuration edited by admins.",
+      "type": "object",
+      "properties": {
+        "phone": { "type": "string", "maxLength": 40 },
+        "whatsappNumber": { "type": "string", "maxLength": 40 },
+        "phoneVerified": { "type": "boolean" },
+        "email": { "type": "string", "maxLength": 160 },
+        "address": { "type": "string", "maxLength": 260 },
+        "hoursNote": { "type": "string", "maxLength": 240 },
+        "facebookUrl": { "type": "string", "maxLength": 300 },
+        "instagramUrl": { "type": "string", "maxLength": 300 },
+        "tiktokUrl": { "type": "string", "maxLength": 300 },
+        "heroHeadline": { "type": "string", "maxLength": 160 },
+        "heroSubheadline": { "type": "string", "maxLength": 360 },
+        "seoTitle": { "type": "string", "maxLength": 100 },
+        "seoDescription": { "type": "string", "maxLength": 220 },
+        "announcement": { "type": "string", "maxLength": 240 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "AdminUser": {
+      "title": "Administrator Record",
+      "description": "Authorized admin role document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["owner", "admin", "editor"] },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role"]
+    },
+    "AuditLog": {
+      "title": "Admin Audit Log",
+      "description": "Immutable record of administrative actions.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 160 },
+        "action": { "type": "string", "maxLength": 160 },
+        "targetPath": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "action", "targetPath", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/bookings/{bookingId}": { "schema": { "$ref": "#/entities/Booking" }, "description": "Booking enquiries (write-only public, admin read/manage)." },
+    "/inquiries/{inquiryId}": { "schema": { "$ref": "#/entities/Inquiry" }, "description": "General contact enquiries (write-only public, admin read/manage)." },
+    "/horses/{horseId}": { "schema": { "$ref": "#/entities/Horse" }, "description": "Horse directory profiles." },
+    "/activities/{activityId}": { "schema": { "$ref": "#/entities/Activity" }, "description": "Riding experiences and programs." },
+    "/lessons/{lessonId}": { "schema": { "$ref": "#/entities/Lesson" }, "description": "Riding lesson types." },
+    "/events/{eventId}": { "schema": { "$ref": "#/entities/Event" }, "description": "Confirmed and historical events." },
+    "/gallery/{itemId}": { "schema": { "$ref": "#/entities/GalleryItem" }, "description": "Gallery images with asset manifest metadata." },
+    "/testimonials/{testimonialId}": { "schema": { "$ref": "#/entities/Testimonial" }, "description": "Verified visitor reflections." },
+    "/articles/{articleId}": { "schema": { "$ref": "#/entities/Article" }, "description": "Editorial journal articles." },
+    "/settings/{settingId}": { "schema": { "$ref": "#/entities/Setting" }, "description": "Site-wide public configuration." },
+    "/admins/{userId}": { "schema": { "$ref": "#/entities/AdminUser" }, "description": "Authorized admin accounts." },
+    "/auditLogs/{logId}": { "schema": { "$ref": "#/entities/AuditLog" }, "description": "Immutable admin audit log." }
+  }
+}

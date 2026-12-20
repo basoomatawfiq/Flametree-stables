@@ -1,0 +1,6 @@
+{
+  "name": "Flame Tree Stables",
+  "description": "Countryside equestrian destination in Kijabijo, off Gayaza Road, Wakiso District, Uganda — riding lessons, countryside trails, horse profiles, events, and booking enquiries.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
