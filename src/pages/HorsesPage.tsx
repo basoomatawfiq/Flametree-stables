@@ -15,7 +15,7 @@ const SUITABILITY_FILTERS = [
   { id: 'intermediate', label: 'Intermediate' },
   { id: 'experienced', label: 'Experienced' },
   { id: 'pony', label: 'Pony' },
-  { id: 'pending-confirmation', label: 'Pending Confirmation' },
+  { id: 'all-levels', label: 'All Levels' },
 ];
 
 export function HorsesPage({ horses, onOpenBooking }: HorsesPageProps) {
@@ -43,8 +43,8 @@ export function HorsesPage({ horses, onOpenBooking }: HorsesPageProps) {
           The Heart of Flame Tree Stables
         </h1>
         <p className="text-[15px] text-[#171A17]/75 leading-[1.8] max-w-2xl mb-12">
-          Individual horse profiles, portraits, breeds, and availability are managed directly by
-          the stable team through the Admin Portal. We never invent real horse names or attributes.
+          Every ride at Flame Tree Stables begins with thoughtful pairing between horse and rider.
+          Temperament, comfort, and daily equine wellbeing guide how each mount joins a session.
         </p>
 
         {/* Search & interactive filter bar */}

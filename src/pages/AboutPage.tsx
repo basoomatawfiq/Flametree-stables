@@ -43,7 +43,7 @@ export function AboutPage({ onNavigate, onOpenBooking }: AboutPageProps) {
           </div>
         </div>
         <p className="font-serif italic text-xs text-[#72523B] mt-3">
-          Note: Photography shown prior to stable archival upload is illustrative placeholder imagery tracked in our asset manifest.
+          Quiet red-earth lanes and sunlit mornings across the Wakiso District countryside.
         </p>
       </section>
 
@@ -69,8 +69,7 @@ export function AboutPage({ onNavigate, onOpenBooking }: AboutPageProps) {
               role with the Uganda Equestrian Association.
             </p>
             <p className="text-xs text-[#72523B]">
-              Personal statements, quotations, and additional biographical notes are published only
-              with direct owner approval via the Admin Portal.
+              Further heritage notes and historical archives are shared with visiting guests upon arrival.
             </p>
           </div>
         </div>

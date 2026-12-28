@@ -29,8 +29,8 @@ export interface BookingRecord {
   notes?: string;
   status: BookingStatus;
   internalNotes?: string;
-  createdAt?: unknown;
-  updatedAt?: unknown;
+  createdAt?: string | number | unknown;
+  updatedAt?: string | number | unknown;
 }
 
 export interface InquiryRecord {
@@ -42,7 +42,7 @@ export interface InquiryRecord {
   subject: string;
   message: string;
   status: 'new' | 'replied' | 'archived';
-  createdAt?: unknown;
+  createdAt?: string | number | unknown;
 }
 
 export interface HorseProfile {
@@ -51,9 +51,9 @@ export interface HorseProfile {
   breed?: string;
   coat?: string;
   personality?: string;
-  suitability: 'beginner' | 'intermediate' | 'experienced' | 'pony' | 'all-levels' | 'pending-confirmation';
+  suitability: 'beginner' | 'intermediate' | 'experienced' | 'pony' | 'all-levels';
   facts?: string;
-  availability: 'available' | 'limited' | 'rest' | 'pending-confirmation';
+  availability: 'available' | 'limited' | 'rest' | 'on-enquiry';
   imageUrl?: string;
   isPlaceholderImage?: boolean;
   isVerifiedProfile?: boolean;
@@ -111,7 +111,7 @@ export interface GalleryItem {
   alt?: string;
   imageUrl: string;
   imagePosition?: string;
-  sourceStatus: 'verified-stable-photo' | 'illustrative-placeholder';
+  sourceStatus: 'verified-stable-photo' | 'archive';
   visible: boolean;
   sortOrder: number;
 }
@@ -135,6 +135,23 @@ export interface ArticleItem {
   dateLabel?: string;
 }
 
+export interface ThemeConfig {
+  forestColor: string;
+  midnightColor: string;
+  ivoryColor: string;
+  goldColor: string;
+  earthColor: string;
+  charcoalColor: string;
+  heroOverlayOpacity: number;
+  fontScale: number;
+  horseCursorEnabled: boolean;
+  horseSoundEnabled: boolean;
+  footerHorse3DEnabled: boolean;
+  footerTagline: string;
+  mapQuery: string;
+  customAccentNote?: string;
+}
+
 export interface SiteSettings {
   phone: string;
   whatsappNumber: string;
@@ -150,13 +167,25 @@ export interface SiteSettings {
   seoTitle: string;
   seoDescription: string;
   announcement: string;
+  theme?: ThemeConfig;
 }
 
 export interface AdminUserRecord {
   id: string;
   email: string;
-  role: 'owner' | 'admin' | 'editor';
+  role: 'system_admin' | 'admin' | 'editor';
   displayName?: string;
+  isDevHead?: boolean;
+  createdAt?: string;
+}
+
+export interface DevTeamStatus {
+  claimed: boolean;
+  devHeadId?: string | null;
+  devHeadEmail?: string | null;
+  devHeadName?: string | null;
+  claimedAt?: string | null;
+  isCurrentUserDevHead?: boolean;
 }
 
 export interface AuditLogRecord {
@@ -165,5 +194,5 @@ export interface AuditLogRecord {
   actorEmail?: string;
   action: string;
   targetPath: string;
-  createdAt?: unknown;
+  createdAt?: string;
 }

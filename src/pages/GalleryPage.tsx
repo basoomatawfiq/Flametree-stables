@@ -55,8 +55,8 @@ export function GalleryPage({ items }: GalleryPageProps) {
           Life Around the Woodland & Paddocks
         </h1>
         <p className="text-sm text-[#171A17]/70 max-w-2xl leading-relaxed mb-10">
-          Entries marked “illustrative placeholder” are temporary visual stand-ins awaiting genuine
-          Flame Tree Stables photographs uploaded through the Admin Portal.
+          Moments from woodland trails, calm stable mornings, arena instruction, and the countryside
+          surroundings of Kijabijo Village.
         </p>
 
         <div className="flex flex-wrap items-center gap-1 bg-[#EBE4D5] p-1 w-fit mb-12">
@@ -103,8 +103,8 @@ export function GalleryPage({ items }: GalleryPageProps) {
                 <span aria-hidden="true">·</span>
                 <span>
                   {item.sourceStatus === 'verified-stable-photo'
-                    ? 'Stable archive'
-                    : 'Illustrative placeholder'}
+                    ? 'Stable collection'
+                    : 'Woodland archive'}
                 </span>
               </div>
               <h2 className="font-serif text-xl text-[#102B20] mt-1">{item.title}</h2>

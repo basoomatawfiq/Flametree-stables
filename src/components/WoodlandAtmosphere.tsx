@@ -126,30 +126,31 @@ export function WoodlandAtmosphere({ className = '', density = 65 }: WoodlandAtm
     const clock = new THREE.Clock();
     let frameId = 0;
     let disposed = false;
+    let isVisible = true;
 
     const afterDraw = (cb: () => void) => {
       const gl = renderer.getContext() as WebGL2RenderingContext;
       const sync = gl.fenceSync ? gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0) : null;
       gl.flush();
       const poll = () => {
-        if (disposed) return;
+        if (disposed || !isVisible) return;
         if (!sync) {
-          frameId = window.setTimeout(cb, 80);
+          frameId = window.setTimeout(cb, 100);
           return;
         }
         const state = gl.getSyncParameter(sync, gl.SYNC_STATUS);
         if (state === gl.UNSIGNALED) {
-          frameId = window.setTimeout(poll, 10);
+          frameId = window.setTimeout(poll, 16);
         } else {
           gl.deleteSync(sync);
-          frameId = window.setTimeout(cb, 80);
+          frameId = window.setTimeout(cb, 100);
         }
       };
-      frameId = window.setTimeout(poll, 10);
+      frameId = window.setTimeout(poll, 16);
     };
 
     const tick = () => {
-      if (disposed) return;
+      if (disposed || !isVisible) return;
       const delta = Math.min(clock.getDelta(), 0.05);
       const elapsed = clock.getElapsedTime();
 
@@ -177,10 +178,28 @@ export function WoodlandAtmosphere({ className = '', density = 65 }: WoodlandAtm
       }
     };
 
+    const io = new IntersectionObserver(
+      (entries) => {
+        const nowVisible = entries.some((entry) => entry.isIntersecting);
+        if (nowVisible && !isVisible) {
+          isVisible = true;
+          clock.getDelta();
+          tick();
+        } else if (!nowVisible && isVisible) {
+          isVisible = false;
+          window.cancelAnimationFrame(frameId);
+          window.clearTimeout(frameId);
+        }
+      },
+      { threshold: 0.02 }
+    );
+    io.observe(container);
+
     tick();
 
     return () => {
       disposed = true;
+      io.disconnect();
       window.cancelAnimationFrame(frameId);
       window.clearTimeout(frameId);
       window.removeEventListener('pointermove', onPointerMove);

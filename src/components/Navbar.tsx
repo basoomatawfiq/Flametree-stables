@@ -196,14 +196,6 @@ export function Navbar({ currentPage, onNavigate, onOpenBooking, settings }: Nav
                     >
                       WhatsApp ({settings.phone})
                     </a>
-                    <span aria-hidden="true">·</span>
-                    <button
-                      type="button"
-                      onClick={() => handleGo('admin')}
-                      className="underline underline-offset-4 hover:text-[#C5A46D] transition-colors cursor-pointer"
-                    >
-                      Admin Portal
-                    </button>
                   </div>
                 </div>
               </div>

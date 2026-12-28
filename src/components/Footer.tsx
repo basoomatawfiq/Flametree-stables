@@ -1,3 +1,4 @@
+import { Volume2, VolumeX } from 'lucide-react';
 import { LogoMark } from './LogoMark';
 import { PageRoute, SiteSettings } from '../types';
 
@@ -5,10 +6,13 @@ interface FooterProps {
   onNavigate: (page: PageRoute) => void;
   onOpenBooking: () => void;
   settings: SiteSettings;
+  soundEnabled: boolean;
+  onToggleSound: () => void;
 }
 
-export function Footer({ onNavigate, onOpenBooking, settings }: FooterProps) {
+export function Footer({ onNavigate, onOpenBooking, settings, soundEnabled, onToggleSound }: FooterProps) {
   const waDigits = settings.whatsappNumber.replace(/\D/g, '');
+  const tagline = settings.theme?.footerTagline || 'Where passion meets the saddle.';
 
   return (
     <footer className="bg-[#091B15] text-[#F5F0E6] border-t border-[#F5F0E6]/10">
@@ -16,12 +20,12 @@ export function Footer({ onNavigate, onOpenBooking, settings }: FooterProps) {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-14 border-b border-[#F5F0E6]/12">
           <div className="md:col-span-5 space-y-5">
             <div className="flex items-center gap-3">
-              <LogoMark className="w-7 h-7" strokeColor="#C5A46D" />
+              <LogoMark className="w-7 h-7" strokeColor={settings.theme?.goldColor || '#C5A46D'} />
               <span className="font-serif text-2xl tracking-[0.02em]">Flame Tree Stables</span>
             </div>
             <p className="text-sm text-[#F5F0E6]/70 leading-relaxed max-w-sm">
-              Where passion meets the saddle. A peaceful countryside equestrian destination in
-              Kijabijo Village, off Gayaza Road, Wakiso District, Uganda.
+              {tagline} A peaceful countryside equestrian destination in Kijabijo Village, off
+              Gayaza Road, Wakiso District, Uganda.
             </p>
             <button
               type="button"
@@ -116,8 +120,14 @@ export function Footer({ onNavigate, onOpenBooking, settings }: FooterProps) {
               Terms & Safety Notice
             </button>
             <span aria-hidden="true">·</span>
-            <button type="button" onClick={() => onNavigate('admin')} className="hover:text-[#C5A46D] transition-colors cursor-pointer">
-              Admin Portal
+            <button
+              type="button"
+              onClick={onToggleSound}
+              aria-label={soundEnabled ? 'Mute sound effects' : 'Enable sound effects'}
+              className="inline-flex items-center gap-1.5 hover:text-[#C5A46D] transition-colors cursor-pointer"
+            >
+              {soundEnabled ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
+              <span>{soundEnabled ? 'Sound On' : 'Muted'}</span>
             </button>
           </div>
         </div>

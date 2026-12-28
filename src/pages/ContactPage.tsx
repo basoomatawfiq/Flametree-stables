@@ -47,7 +47,9 @@ export function ContactPage({ settings, onOpenBooking }: ContactPageProps) {
   };
 
   const waDigits = settings.whatsappNumber.replace(/\D/g, '');
-  const mapsQuery = encodeURIComponent('Flame Tree Stables, Kijabijo, Gayaza, Uganda');
+  const mapsQuery = encodeURIComponent(
+    settings.theme?.mapQuery || 'Flame Tree Stables, Kijabijo, Gayaza, Uganda'
+  );
 
   return (
     <div className="pt-[72px] bg-[#F5F0E6] text-[#171A17] min-h-screen">
@@ -94,7 +96,7 @@ export function ContactPage({ settings, onOpenBooking }: ContactPageProps) {
               </p>
               {!settings.phoneVerified && (
                 <p className="text-xs text-[#72523B]">
-                  Provisional public contact listing — editable and verifiable in the Admin Portal.
+                  Please message or call ahead to confirm current availability and directions.
                 </p>
               )}
               <div className="flex flex-wrap gap-3 pt-2">
@@ -129,12 +131,15 @@ export function ContactPage({ settings, onOpenBooking }: ContactPageProps) {
                     Facebook
                   </a>
                 )}
-                {settings.instagramUrl ? (
+                {settings.instagramUrl && (
                   <a href={settings.instagramUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-[#72523B]">
                     Instagram
                   </a>
-                ) : (
-                  <span className="text-xs text-[#171A17]/45">Instagram handle editable in Admin</span>
+                )}
+                {settings.tiktokUrl && (
+                  <a href={settings.tiktokUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-[#72523B]">
+                    TikTok
+                  </a>
                 )}
               </div>
             </div>

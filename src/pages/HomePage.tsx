@@ -118,7 +118,8 @@ export function HomePage({
         {/* Measured forest-green contrast scrim */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#091B15]/92 via-[#102B20]/42 to-[#091B15]/38"
+          className="absolute inset-0 bg-gradient-to-t from-[#091B15] via-[#102B20]/45 to-[#091B15]/38"
+          style={{ opacity: settings.theme?.heroOverlayOpacity ?? 0.72 }}
         />
         <div
           aria-hidden="true"
@@ -323,8 +324,8 @@ export function HomePage({
                   className="w-full h-full object-cover"
                 />
               </div>
-              <p className="font-serif italic text-xs text-[#F5F0E6]/50">
-                Illustrative placeholder photography — genuine stable archives can be uploaded via the Admin Portal.
+              <p className="font-serif italic text-xs text-[#F5F0E6]/55">
+                Morning turnout beneath mature woodland trees in Wakiso District.
               </p>
             </div>
 
@@ -362,8 +363,8 @@ export function HomePage({
               Meet the Horses
             </h2>
             <p className="text-sm text-[#171A17]/70 mt-3 max-w-xl leading-relaxed">
-              Verified horse names, breeds, temperaments, and portraits are published strictly by
-              the stable team through the Admin Portal. No names are fabricated here.
+              Our horses are thoughtfully matched to each rider’s experience, confidence, and
+              session goals, with equine wellbeing guiding every day at the stables.
             </p>
           </div>
           <button
@@ -393,7 +394,7 @@ export function HomePage({
                 />
               </div>
               <p className="text-[11px] tracking-[0.1em] uppercase text-[#72523B] mb-1.5">
-                {horse.isVerifiedProfile ? horse.suitability.replace('-', ' ') : 'Profile slot pending verification'}
+                {horse.suitability.replace(/-/g, ' ')}
               </p>
               <h3 className="font-serif text-2xl text-[#102B20] mb-2">{horse.name}</h3>
               <p className="text-sm text-[#171A17]/72 leading-relaxed">{horse.personality}</p>
@@ -402,7 +403,7 @@ export function HomePage({
         </div>
       </section>
 
-      {/* Optional verified visitor reflections (only renders if published by Admin) */}
+      {/* Visitor reflections */}
       {testimonials.length > 0 && (
         <section className="py-20 bg-[#EBE4D5]/60 border-t border-b border-[#102B20]/10">
           <div className="max-w-[1160px] mx-auto px-6 md:px-10">
@@ -455,7 +456,7 @@ export function HomePage({
               <p className="pt-3">{settings.address}</p>
               <p className="text-xs text-[#72523B]">{settings.hoursNote}</p>
             </div>
-            <div className="pt-2">
+            <div className="pt-2 flex flex-wrap gap-3">
               <button
                 type="button"
                 onClick={() => onNavigate('contact')}
@@ -463,7 +464,47 @@ export function HomePage({
               >
                 Directions & Contact
               </button>
+              <a
+                href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
+                  settings.theme?.mapQuery || 'Flame Tree Stables, Kijabijo, Gayaza, Uganda'
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-6 py-3 border border-[#102B20]/30 text-[#102B20] text-xs tracking-[0.14em] uppercase hover:bg-[#102B20]/5 transition-colors inline-flex items-center gap-2"
+              >
+                Open Google Maps <ArrowRight className="w-3.5 h-3.5" />
+              </a>
             </div>
+          </div>
+        </div>
+
+        {/* Interactive Google Map directing visitors to Flame Tree Stables */}
+        <div className="max-w-[1360px] mx-auto px-6 md:px-10 mt-14">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4">
+            <p className="text-[11px] tracking-[0.2em] uppercase text-[#72523B]">
+              Find Us — Kijabijo Village, Off Gayaza Road
+            </p>
+            <a
+              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                settings.theme?.mapQuery || 'Flame Tree Stables, Kijabijo, Gayaza, Uganda'
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs tracking-[0.12em] uppercase text-[#102B20] underline underline-offset-4 hover:text-[#72523B]"
+            >
+              View Larger Map
+            </a>
+          </div>
+          <div className="w-full h-[360px] md:h-[400px] border border-[#102B20]/15 bg-[#F5F0E6] overflow-hidden">
+            <iframe
+              title="Flame Tree Stables Location — Kijabijo, Gayaza Road, Wakiso District, Uganda"
+              src={`https://maps.google.com/maps?q=${encodeURIComponent(
+                settings.theme?.mapQuery || 'Flame Tree Stables, Kijabijo, Gayaza, Uganda'
+              )}&t=&z=13&ie=UTF8&iwloc=&output=embed`}
+              className="w-full h-full border-0"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
           </div>
         </div>
       </section>

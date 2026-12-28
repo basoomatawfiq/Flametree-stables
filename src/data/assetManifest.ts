@@ -5,8 +5,6 @@ export interface AssetManifestEntry {
   aspect: string;
   objectPosition: string;
   scaleClass?: string;
-  sourceStatus: 'illustrative-placeholder' | 'verified-stable-photo';
-  replacementChecklist: string;
 }
 
 export const ASSETS = {
@@ -25,8 +23,6 @@ export const ASSET_MANIFEST: AssetManifestEntry[] = [
     path: ASSETS.heroTrail,
     aspect: '16:9',
     objectPosition: 'center center',
-    sourceStatus: 'illustrative-placeholder',
-    replacementChecklist: 'Replace with high-resolution landscape photo of a Flame Tree Stables horse & rider beneath the Kijabijo flame trees.',
   },
   {
     id: 'asset-stables',
@@ -35,8 +31,6 @@ export const ASSET_MANIFEST: AssetManifestEntry[] = [
     aspect: '4:3',
     objectPosition: '88% 60%',
     scaleClass: 'scale-[1.35]',
-    sourceStatus: 'illustrative-placeholder',
-    replacementChecklist: 'Replace with authentic daytime photography of the Flame Tree Stables barns, turnout paddocks, and Gayaza woodland.',
   },
   {
     id: 'asset-lesson',
@@ -44,8 +38,6 @@ export const ASSET_MANIFEST: AssetManifestEntry[] = [
     path: ASSETS.ridingLesson,
     aspect: '4:3',
     objectPosition: 'center 35%',
-    sourceStatus: 'illustrative-placeholder',
-    replacementChecklist: 'Replace with confirmed photo of a riding lesson in the Flame Tree Stables arena with written participant consent.',
   },
   {
     id: 'asset-countryside',
@@ -53,8 +45,6 @@ export const ASSET_MANIFEST: AssetManifestEntry[] = [
     path: ASSETS.countrysideHack,
     aspect: '4:3',
     objectPosition: 'center center',
-    sourceStatus: 'illustrative-placeholder',
-    replacementChecklist: 'Replace with genuine trail ride photograph from the surrounding Kijabijo / Wakiso countryside.',
   },
   {
     id: 'asset-horse-portrait',
@@ -62,8 +52,6 @@ export const ASSET_MANIFEST: AssetManifestEntry[] = [
     path: ASSETS.horsePortrait,
     aspect: '3:4',
     objectPosition: 'center 25%',
-    sourceStatus: 'illustrative-placeholder',
-    replacementChecklist: 'Replace with individual verified portraits of each horse via the Admin Dashboard Horse Manager.',
   },
   {
     id: 'asset-event',
@@ -72,7 +60,5 @@ export const ASSET_MANIFEST: AssetManifestEntry[] = [
     aspect: '4:3',
     objectPosition: '54% 26%',
     scaleClass: 'scale-[1.38]',
-    sourceStatus: 'illustrative-placeholder',
-    replacementChecklist: 'Replace with archival photography from the Flame Tree Stables Equator Event or upcoming confirmed gymkhanas.',
   },
 ];

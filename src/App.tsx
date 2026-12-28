@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { testConnection } from './lib/firebase';
 import { loadPublicSiteData } from './lib/dataService';
+import { playHorseNeigh, setHorseSoundEnabled } from './lib/audio';
 import {
   DEFAULT_ARTICLES,
   DEFAULT_EVENTS,
@@ -10,6 +10,7 @@ import {
   DEFAULT_HORSES,
   DEFAULT_LESSONS,
   DEFAULT_SETTINGS,
+  DEFAULT_THEME,
 } from './data/defaults';
 import {
   ArticleItem,
@@ -25,6 +26,7 @@ import {
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
+import { RoamingHorseOverlay } from './components/RoamingHorseOverlay';
 import { BookingModal } from './components/BookingModal';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { CustomCursor } from './components/CustomCursor';
@@ -61,10 +63,19 @@ function pathToRoute(pathname: string): PageRoute {
   return entry ? entry[0] : 'home';
 }
 
+function getCurrentRoute(): PageRoute {
+  if (window.location.protocol === 'file:') {
+    const hashPath = window.location.hash.replace(/^#/, '') || '/';
+    return pathToRoute(hashPath);
+  }
+  return pathToRoute(window.location.pathname);
+}
+
 export default function App() {
-  const [page, setPage] = useState<PageRoute>(() => pathToRoute(window.location.pathname));
+  const [page, setPage] = useState<PageRoute>(() => getCurrentRoute());
   const [bookingOpen, setBookingOpen] = useState(false);
   const [bookingActivity, setBookingActivity] = useState<string | undefined>(undefined);
+  const [localSoundOverride, setLocalSoundOverride] = useState<boolean | null>(null);
 
   const [settings, setSettings] = useState<SiteSettings>(DEFAULT_SETTINGS);
   const [horses, setHorses] = useState<HorseProfile[]>(DEFAULT_HORSES);
@@ -74,6 +85,10 @@ export default function App() {
   const [gallery, setGallery] = useState<GalleryItem[]>(DEFAULT_GALLERY);
   const [testimonials, setTestimonials] = useState<TestimonialItem[]>([]);
   const [articles, setArticles] = useState<ArticleItem[]>(DEFAULT_ARTICLES);
+
+  const theme = { ...DEFAULT_THEME, ...(settings.theme || {}) };
+  const effectiveSound =
+    localSoundOverride !== null ? localSoundOverride : theme.horseSoundEnabled;
 
   const refreshData = useCallback(async () => {
     const data = await loadPublicSiteData();
@@ -88,14 +103,42 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    void testConnection();
     void refreshData();
   }, [refreshData]);
 
+  // Apply live visual theme tokens from Development Team settings
   useEffect(() => {
-    const onPop = () => setPage(pathToRoute(window.location.pathname));
+    const root = document.documentElement;
+    root.style.setProperty('--fts-forest', theme.forestColor);
+    root.style.setProperty('--fts-midnight', theme.midnightColor);
+    root.style.setProperty('--fts-ivory', theme.ivoryColor);
+    root.style.setProperty('--fts-gold', theme.goldColor);
+    root.style.setProperty('--fts-earth', theme.earthColor);
+    root.style.setProperty('--fts-charcoal', theme.charcoalColor);
+    root.style.setProperty('--fts-font-scale', String(theme.fontScale || 1));
+  }, [
+    theme.forestColor,
+    theme.midnightColor,
+    theme.ivoryColor,
+    theme.goldColor,
+    theme.earthColor,
+    theme.charcoalColor,
+    theme.fontScale,
+  ]);
+
+  // Sync horse neigh audio setting
+  useEffect(() => {
+    setHorseSoundEnabled(effectiveSound);
+  }, [effectiveSound]);
+
+  useEffect(() => {
+    const onPop = () => setPage(getCurrentRoute());
     window.addEventListener('popstate', onPop);
-    return () => window.removeEventListener('popstate', onPop);
+    window.addEventListener('hashchange', onPop);
+    return () => {
+      window.removeEventListener('popstate', onPop);
+      window.removeEventListener('hashchange', onPop);
+    };
   }, []);
 
   useEffect(() => {
@@ -111,20 +154,27 @@ export default function App() {
       contact: 'Contact & Directions — Flame Tree Stables',
       privacy: 'Privacy Policy — Flame Tree Stables',
       terms: 'Terms & Safety Notice — Flame Tree Stables',
-      admin: 'Admin Portal — Flame Tree Stables',
+      admin: 'Restricted Workspace — Flame Tree Stables',
     };
     document.title = titles[page] || settings.seoTitle;
   }, [page, settings.seoTitle]);
 
-  const navigate = (next: PageRoute) => {
-    if (window.location.pathname !== ROUTE_PATHS[next]) {
-      window.history.pushState({}, '', ROUTE_PATHS[next]);
+  const navigate = useCallback((next: PageRoute) => {
+    if (window.location.protocol === 'file:') {
+      window.location.hash = `#${ROUTE_PATHS[next]}`;
+    } else if (window.location.pathname !== ROUTE_PATHS[next]) {
+      try {
+        window.history.pushState({}, '', ROUTE_PATHS[next]);
+      } catch {
+        window.location.hash = `#${ROUTE_PATHS[next]}`;
+      }
     }
     setPage(next);
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  }, []);
 
   const openBooking = (activity?: string) => {
+    playHorseNeigh();
     setBookingActivity(activity);
     setBookingOpen(true);
   };
@@ -132,14 +182,25 @@ export default function App() {
   return (
     <ErrorBoundary>
       <div className="min-h-screen flex flex-col bg-[#F5F0E6] text-[#171A17]">
-        <CustomCursor />
-
-        <Navbar
-          currentPage={page}
-          onNavigate={navigate}
-          onOpenBooking={openBooking}
-          settings={settings}
+        <CustomCursor
+          enabled={page !== 'admin' && theme.horseCursorEnabled}
+          accentColor={theme.goldColor}
         />
+
+        {page !== 'admin' && settings.announcement && (
+          <div className="fixed top-[72px] left-0 right-0 z-30 bg-[#102B20] text-[#F5F0E6] border-b border-[#C5A46D]/30 text-center py-2 px-4 text-xs tracking-[0.06em]">
+            {settings.announcement}
+          </div>
+        )}
+
+        {page !== 'admin' && (
+          <Navbar
+            currentPage={page}
+            onNavigate={navigate}
+            onOpenBooking={openBooking}
+            settings={settings}
+          />
+        )}
 
         <main className="flex-1">
           <AnimatePresence mode="wait">
@@ -174,14 +235,30 @@ export default function App() {
               )}
               {page === 'privacy' && <LegalPage mode="privacy" />}
               {page === 'terms' && <LegalPage mode="terms" />}
-              {page === 'admin' && <AdminPage settings={settings} onDataUpdated={refreshData} />}
+              {page === 'admin' && (
+                <AdminPage
+                  onDataUpdated={refreshData}
+                  onRedirectHome={() => navigate('home')}
+                />
+              )}
             </motion.div>
           </AnimatePresence>
         </main>
 
         {page !== 'admin' && (
           <>
-            <Footer onNavigate={navigate} onOpenBooking={() => openBooking()} settings={settings} />
+            <Footer
+              onNavigate={navigate}
+              onOpenBooking={() => openBooking()}
+              settings={settings}
+              soundEnabled={effectiveSound}
+              onToggleSound={() => setLocalSoundOverride((prev) => !(prev ?? theme.horseSoundEnabled))}
+            />
+            <RoamingHorseOverlay
+              enabled={theme.footerHorse3DEnabled}
+              accentColor={theme.goldColor}
+              midnightColor={theme.midnightColor}
+            />
             <FloatingWhatsApp settings={settings} />
           </>
         )}

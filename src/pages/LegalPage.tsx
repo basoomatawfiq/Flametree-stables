@@ -21,9 +21,9 @@ export function LegalPage({ mode }: LegalPageProps) {
               preferred activity, and riding notes.
             </p>
             <p>
-              Submitted enquiries are stored securely in a restricted database accessible solely to
-              verified Flame Tree Stables administrators for the purpose of responding to your request
-              and coordinating visits. We never sell or publicly publish guest contact information.
+              Submitted enquiries are stored securely and accessed solely by the authorized Flame
+              Tree Stables team for the purpose of responding to your request and coordinating
+              visits. We never sell or publicly publish guest contact information.
             </p>
             <p>
               You may request correction or deletion of your enquiry details at any time by

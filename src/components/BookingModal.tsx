@@ -5,6 +5,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { X, Check, MessageCircle } from 'lucide-react';
 import { submitBookingEnquiry } from '../lib/dataService';
+import { playHorseNeigh } from '../lib/audio';
 import { ExperienceItem, SiteSettings } from '../types';
 
 const bookingSchema = z.object({
@@ -75,6 +76,7 @@ export function BookingModal({ open, onClose, initialActivity, activities, setti
   }, [open, onClose]);
 
   const onSubmit = async (values: BookingFormValues) => {
+    playHorseNeigh();
     setSubmitError(null);
     try {
       const res = await submitBookingEnquiry(values);
