@@ -7,13 +7,15 @@ export interface AssetManifestEntry {
   scaleClass?: string;
 }
 
+const assetPath = (path: string) => `${import.meta.env.BASE_URL}${path}`;
+
 export const ASSETS = {
-  heroTrail: '/src/assets/images/hero_equestrian_trail_1797763201341.jpg',
-  stablesWoodland: '/src/assets/images/stables_woodland_estate_1797763200518.jpg',
-  ridingLesson: '/src/assets/images/riding_lesson_arena_1797763202380.jpg',
-  countrysideHack: '/src/assets/images/countryside_hack_uganda_1797763202712.jpg',
-  horsePortrait: '/src/assets/images/horse_portrait_bay_1797763203859.jpg',
-  showjumping: '/src/assets/images/showjumping_equator_event_1797763202226.jpg',
+  heroTrail: assetPath('src/assets/images/hero_equestrian_trail_1797763201341.jpg'),
+  stablesWoodland: assetPath('src/assets/images/stables_woodland_estate_1797763200518.jpg'),
+  ridingLesson: assetPath('src/assets/images/riding_lesson_arena_1797763202380.jpg'),
+  countrysideHack: assetPath('src/assets/images/countryside_hack_uganda_1797763202712.jpg'),
+  horsePortrait: assetPath('src/assets/images/horse_portrait_bay_1797763203859.jpg'),
+  showjumping: assetPath('src/assets/images/showjumping_equator_event_1797763202226.jpg'),
 } as const;
 
 export const ASSET_MANIFEST: AssetManifestEntry[] = [

@@ -57,8 +57,14 @@ const ROUTE_PATHS: Record<PageRoute, string> = {
   admin: '/admin',
 };
 
+const BASE_PATH = import.meta.env.BASE_URL.replace(/\/$/, '');
+
 function pathToRoute(pathname: string): PageRoute {
-  const clean = pathname.replace(/\/+$/, '') || '/';
+  const appPath =
+    BASE_PATH && (pathname === BASE_PATH || pathname.startsWith(`${BASE_PATH}/`))
+      ? pathname.slice(BASE_PATH.length) || '/'
+      : pathname;
+  const clean = appPath.replace(/\/+$/, '') || '/';
   const entry = (Object.entries(ROUTE_PATHS) as [PageRoute, string][]).find(([, p]) => p === clean);
   return entry ? entry[0] : 'home';
 }
@@ -162,9 +168,12 @@ export default function App() {
   const navigate = useCallback((next: PageRoute) => {
     if (window.location.protocol === 'file:') {
       window.location.hash = `#${ROUTE_PATHS[next]}`;
-    } else if (window.location.pathname !== ROUTE_PATHS[next]) {
+    } else {
+      const destination =
+        BASE_PATH + (ROUTE_PATHS[next] === '/' ? '/' : ROUTE_PATHS[next]);
+      if (window.location.pathname === destination) return;
       try {
-        window.history.pushState({}, '', ROUTE_PATHS[next]);
+        window.history.pushState({}, '', destination);
       } catch {
         window.location.hash = `#${ROUTE_PATHS[next]}`;
       }

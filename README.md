@@ -44,12 +44,15 @@ Copy `.env.example` to `.env` for local overrides. Never commit API keys, secret
 ## Content & Asset Maintenance Checklist
 All temporary imagery is explicitly documented in `src/data/assetManifest.ts` and displayed inside the Admin Portal Overview tab. Replace placeholder entries under **Admin → Gallery** and **Admin → Horses** with genuine Flame Tree Stables photography as files are approved. Verify provisional contact details (`+256 757 700 699`) and check **Confirm phone / WhatsApp number is verified** under **Admin → Settings & SEO**.
 
-## Deployment & Domain Checklist
-1. Build with `npm run build` and deploy `dist/` to your host (Firebase Hosting, Cloud Run, Vercel, or Netlify) with SPA rewrite to `index.html`.
-2. Add your production custom domain to **Firebase Authentication → Authorized Domains**.
-3. Submit `/sitemap.xml` to Google Search Console.
-4. Confirm HTTPS, OpenGraph tags, WhatsApp pre-filled message flow, and booking enquiry submission on mobile and desktop.
-5. Periodically audit and harden `firestore.rules` before sharing broadly.
+## GitHub Pages Deployment
+- The `Deploy GitHub Pages` workflow builds the Vite site and publishes `dist/` whenever changes are pushed to `main`. It can also be started manually from the Actions tab.
+- The site is served at `https://basoomatawfiq.github.io/Flametree-stables/`; client-side routes are supported by the included Pages fallback.
+- GitHub Pages only hosts static files. The Express API in `server.ts` is not deployed by this workflow, so booking/contact submissions and the API-backed admin portal need a separate backend host to work.
+- Add the production domain to **Firebase Authentication → Authorized domains** if Google sign-in is used.
+- Periodically audit and harden `firestore.rules` before sharing broadly.
+
+## Other Hosting Options
+For a deployment that includes the Express API, deploy the server to a Node.js host or Cloud Run, and configure the frontend and API together. For a static-only deployment on another host, build with `npm run build` and deploy `dist/` with an SPA rewrite to `index.html`.
 
 ## Testing Report (Build Checklist)
 - TypeScript check & production bundle verified with `npm run lint` and `npm run build`.
