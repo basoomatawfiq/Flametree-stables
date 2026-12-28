@@ -45,7 +45,8 @@ Copy `.env.example` to `.env` for local overrides. Never commit API keys, secret
 All temporary imagery is explicitly documented in `src/data/assetManifest.ts` and displayed inside the Admin Portal Overview tab. Replace placeholder entries under **Admin → Gallery** and **Admin → Horses** with genuine Flame Tree Stables photography as files are approved. Verify provisional contact details (`+256 757 700 699`) and check **Confirm phone / WhatsApp number is verified** under **Admin → Settings & SEO**.
 
 ## GitHub Pages Deployment
-- The `Deploy GitHub Pages` workflow builds the Vite site and publishes `dist/` whenever changes are pushed to `main`. It can also be started manually from the Actions tab.
+- The `Deploy GitHub Pages` workflow builds the Vite site and publishes its output to the `gh-pages` branch on pushes to `main`. It can also be started manually from the Actions tab.
+- In **Settings → Pages**, choose **Deploy from a branch**, select `gh-pages` and `/(root)`.
 - The site is served at `https://basoomatawfiq.github.io/Flametree-stables/`; client-side routes are supported by the included Pages fallback.
 - GitHub Pages only hosts static files. The Express API in `server.ts` is not deployed by this workflow, so booking/contact submissions and the API-backed admin portal need a separate backend host to work.
 - Add the production domain to **Firebase Authentication → Authorized domains** if Google sign-in is used.
